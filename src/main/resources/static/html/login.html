@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登录 - AI学伴考试系统</title>
+    <link rel="stylesheet" href="../css/login.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="login-container">
+        <!-- 左侧动画区域 -->
+        <div class="animation-section">
+            <!-- 粒子容器 -->
+            <div class="particles-container" id="particlesContainer"></div>
+
+            <!-- 中心互动元素 -->
+            <div class="interactive-area" id="interactiveArea">
+                <!-- 主球体 -->
+                <div class="main-orb" id="mainOrb">
+                    <div class="orb-inner">
+                        <div class="orb-core"></div>
+                    </div>
+                </div>
+
+                <!-- 环绕球体 -->
+                <div class="orbit orbit-1">
+                    <div class="satellite satellite-1"></div>
+                </div>
+                <div class="orbit orbit-2">
+                    <div class="satellite satellite-2"></div>
+                </div>
+                <div class="orbit orbit-3">
+                    <div class="satellite satellite-3"></div>
+                </div>
+
+                <!-- 浮动元素 -->
+                <div class="floating-elements">
+                    <div class="float-item float-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                            <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                        </svg>
+                    </div>
+                    <div class="float-item float-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M12 6v6l4 2"></path>
+                        </svg>
+                    </div>
+                    <div class="float-item float-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                        </svg>
+                    </div>
+                    <div class="float-item float-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 装饰文字 -->
+            <div class="decoration-text">
+                <h2 class="tagline">智能学习</h2>
+                <p class="sub-tagline">与 AI 一起探索知识的海洋</p>
+            </div>
+        </div>
+
+        <!-- 右侧登录区域 -->
+        <div class="login-section">
+            <!-- 登录卡片 -->
+            <div class="login-card">
+                <!-- Logo区域 -->
+                <div class="logo-section">
+                    <div class="logo-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                            <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                        </svg>
+                    </div>
+                    <h1 class="system-title">AI学伴考试系统</h1>
+                    <p class="system-subtitle">欢迎回来，开始你的学习之旅</p>
+                </div>
+
+                <!-- 表单区域 -->
+                <form id="loginForm" class="login-form">
+                    <!-- 账户名输入 -->
+                    <div class="input-group">
+                        <div class="input-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                        </div>
+                        <input
+                            type="text"
+                            id="username"
+                            name="username"
+                            class="input-field"
+                            placeholder="请输入账户名"
+                            autocomplete="username"
+                            required
+                        >
+                    </div>
+
+                    <!-- 密码输入 -->
+                    <div class="input-group">
+                        <div class="input-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                            </svg>
+                        </div>
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            class="input-field"
+                            placeholder="请输入密码"
+                            autocomplete="current-password"
+                            required
+                        >
+                        <button type="button" class="toggle-password" id="togglePassword" aria-label="切换密码显示">
+                            <svg class="eye-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                            <svg class="eye-off-icon hidden" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                                <line x1="1" y1="1" x2="23" y2="23"></line>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- 错误提示 -->
+                    <div id="errorMessage" class="error-message hidden"></div>
+
+                    <!-- 登录按钮 -->
+                    <button type="submit" class="login-btn" id="loginBtn">
+                        <span class="btn-text">登录</span>
+                        <div class="btn-loading hidden">
+                            <div class="spinner"></div>
+                            <span>登录中...</span>
+                        </div>
+                    </button>
+                </form>
+
+                <!-- 注册链接 -->
+                <div class="register-link">
+                    <span>还没有账号？</span>
+                    <a href="register.html" class="link">立即注册</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 提示消息 -->
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="../js/login.js"></script>
+</body>
+</html>
