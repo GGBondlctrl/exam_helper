@@ -1,0 +1,189 @@
+2026-04-07 00:03:53.240 [main] INFO  c.e.e.ExamHelperApplication - Starting ExamHelperApplication using Java 17.0.12 on CHINAMI-02S4IGB with PID 33376 (D:\code\exam_helper\target\classes started by Administrator in D:\code\exam_helper)
+2026-04-07 00:03:53.244 [main] DEBUG c.e.e.ExamHelperApplication - Running with Spring Boot v2.7.14, Spring v5.3.29
+2026-04-07 00:03:53.245 [main] INFO  c.e.e.ExamHelperApplication - No active profile set, falling back to 1 default profile: "default"
+2026-04-07 00:03:53.606 [main] DEBUG o.m.s.mapper.ClassPathMapperScanner - Identified candidate component class: file [D:\code\exam_helper\target\classes\com\example\exam_helper\mapper\UserMapper.class]
+2026-04-07 00:03:53.606 [main] DEBUG o.m.s.mapper.ClassPathMapperScanner - Creating MapperFactoryBean with name 'userMapper' and 'com.example.exam_helper.mapper.UserMapper' mapperInterface
+2026-04-07 00:03:53.611 [main] DEBUG o.m.s.mapper.ClassPathMapperScanner - Enabling autowire by type for MapperFactoryBean with name 'userMapper'.
+2026-04-07 00:03:53.926 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8080 (http)
+2026-04-07 00:03:53.933 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-04-07 00:03:53.934 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.78]
+2026-04-07 00:03:53.994 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-04-07 00:03:53.994 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 715 ms
+2026-04-07 00:03:54.423 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port(s): 8080 (http) with context path ''
+2026-04-07 00:03:54.430 [main] INFO  c.e.e.ExamHelperApplication - Started ExamHelperApplication in 1.472 seconds (JVM running for 1.666)
+2026-04-07 00:04:16.319 [http-nio-8080-exec-1] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-04-07 00:04:16.319 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-04-07 00:04:16.321 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 2 ms
+2026-04-07 00:04:16.410 [http-nio-8080-exec-1] INFO  c.e.e.controller.UserController - 用户登录请求: username=nonexistent
+2026-04-07 00:04:16.413 [http-nio-8080-exec-1] INFO  com.zaxxer.hikari.HikariDataSource - ExamHelperHikariCP - Starting...
+2026-04-07 00:04:16.511 [http-nio-8080-exec-1] INFO  com.zaxxer.hikari.HikariDataSource - ExamHelperHikariCP - Start completed.
+2026-04-07 00:04:16.523 [http-nio-8080-exec-1] DEBUG org.mybatis.spring.SqlSessionUtils - Creating a new SqlSession
+2026-04-07 00:04:16.523 [http-nio-8080-exec-1] DEBUG org.mybatis.spring.SqlSessionUtils - Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5fb2147]
+2026-04-07 00:04:16.530 [http-nio-8080-exec-1] DEBUG o.m.s.t.SpringManagedTransaction - JDBC Connection [HikariProxyConnection@1383620276 wrapping com.mysql.cj.jdbc.ConnectionImpl@4953ea43] will be managed by Spring
+2026-04-07 00:04:16.533 [http-nio-8080-exec-1] DEBUG c.e.e.m.UserMapper.selectByUsername - ==>  Preparing: SELECT id, username, password, nickname, avatar, motto, create_time, update_time, last_login, status, deleted FROM t_user WHERE username = ? AND deleted = 0
+2026-04-07 00:04:16.549 [http-nio-8080-exec-1] DEBUG c.e.e.m.UserMapper.selectByUsername - ==> Parameters: nonexistent(String)
+2026-04-07 00:04:16.565 [http-nio-8080-exec-1] DEBUG c.e.e.m.UserMapper.selectByUsername - <==      Total: 0
+2026-04-07 00:04:16.567 [http-nio-8080-exec-1] DEBUG org.mybatis.spring.SqlSessionUtils - Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5fb2147]
+2026-04-07 00:04:16.568 [http-nio-8080-exec-1] DEBUG org.mybatis.spring.SqlSessionUtils - Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5fb2147]
+2026-04-07 00:04:16.568 [http-nio-8080-exec-1] DEBUG org.mybatis.spring.SqlSessionUtils - Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5fb2147]
+2026-04-07 00:04:16.569 [http-nio-8080-exec-1] WARN  c.e.e.controller.UserController - 用户登录失败: 账户或者密码错误
+2026-04-07 00:04:16.630 [http-nio-8080-exec-3] INFO  c.e.e.controller.UserController - 用户登录请求: username=admin
+2026-04-07 00:04:16.631 [http-nio-8080-exec-3] DEBUG org.mybatis.spring.SqlSessionUtils - Creating a new SqlSession
+2026-04-07 00:04:16.631 [http-nio-8080-exec-3] DEBUG org.mybatis.spring.SqlSessionUtils - Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5f7f0a75]
+2026-04-07 00:04:16.631 [http-nio-8080-exec-3] DEBUG o.m.s.t.SpringManagedTransaction - JDBC Connection [HikariProxyConnection@1434935557 wrapping com.mysql.cj.jdbc.ConnectionImpl@4953ea43] will be managed by Spring
+2026-04-07 00:04:16.631 [http-nio-8080-exec-3] DEBUG c.e.e.m.UserMapper.selectByUsername - ==>  Preparing: SELECT id, username, password, nickname, avatar, motto, create_time, update_time, last_login, status, deleted FROM t_user WHERE username = ? AND deleted = 0
+2026-04-07 00:04:16.632 [http-nio-8080-exec-3] DEBUG c.e.e.m.UserMapper.selectByUsername - ==> Parameters: admin(String)
+2026-04-07 00:04:16.632 [http-nio-8080-exec-3] DEBUG c.e.e.m.UserMapper.selectByUsername - <==      Total: 0
+2026-04-07 00:04:16.632 [http-nio-8080-exec-3] DEBUG org.mybatis.spring.SqlSessionUtils - Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5f7f0a75]
+2026-04-07 00:04:16.632 [http-nio-8080-exec-3] DEBUG org.mybatis.spring.SqlSessionUtils - Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5f7f0a75]
+2026-04-07 00:04:16.632 [http-nio-8080-exec-3] DEBUG org.mybatis.spring.SqlSessionUtils - Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5f7f0a75]
+2026-04-07 00:04:16.633 [http-nio-8080-exec-3] WARN  c.e.e.controller.UserController - 用户登录失败: 账户或者密码错误
+2026-04-07 00:04:16.681 [http-nio-8080-exec-5] INFO  c.e.e.controller.UserController - 用户注册请求: username=admin
+2026-04-07 00:04:16.682 [http-nio-8080-exec-5] DEBUG org.mybatis.spring.SqlSessionUtils - Creating a new SqlSession
+2026-04-07 00:04:16.682 [http-nio-8080-exec-5] DEBUG org.mybatis.spring.SqlSessionUtils - Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@576481d]
+2026-04-07 00:04:16.682 [http-nio-8080-exec-5] DEBUG o.m.s.t.SpringManagedTransaction - JDBC Connection [HikariProxyConnection@2106808177 wrapping com.mysql.cj.jdbc.ConnectionImpl@4953ea43] will be managed by Spring
+2026-04-07 00:04:16.682 [http-nio-8080-exec-5] DEBUG c.e.e.m.UserMapper.selectByUsername - ==>  Preparing: SELECT id, username, password, nickname, avatar, motto, create_time, update_time, last_login, status, deleted FROM t_user WHERE username = ? AND deleted = 0
+2026-04-07 00:04:16.682 [http-nio-8080-exec-5] DEBUG c.e.e.m.UserMapper.selectByUsername - ==> Parameters: admin(String)
+2026-04-07 00:04:16.683 [http-nio-8080-exec-5] DEBUG c.e.e.m.UserMapper.selectByUsername - <==      Total: 0
+2026-04-07 00:04:16.683 [http-nio-8080-exec-5] DEBUG org.mybatis.spring.SqlSessionUtils - Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@576481d]
+2026-04-07 00:04:16.684 [http-nio-8080-exec-5] DEBUG org.mybatis.spring.SqlSessionUtils - Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@576481d] from current transaction
+2026-04-07 00:04:16.685 [http-nio-8080-exec-5] DEBUG c.e.e.mapper.UserMapper.insert - ==>  Preparing: INSERT INTO t_user ( username, password, nickname, avatar, motto, status, deleted ) VALUES ( ?, ?, ?, ?, ?, ?, ? )
+2026-04-07 00:04:16.686 [http-nio-8080-exec-5] DEBUG c.e.e.mapper.UserMapper.insert - ==> Parameters: admin(String), e10adc3949ba59abbe56e057f20f883e(String), null, /static/avatar/default.jpg(String), null, 0(Integer), 0(Integer)
+2026-04-07 00:04:16.688 [http-nio-8080-exec-5] DEBUG c.e.e.mapper.UserMapper.insert - <==    Updates: 1
+2026-04-07 00:04:16.689 [http-nio-8080-exec-5] DEBUG org.mybatis.spring.SqlSessionUtils - Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@576481d]
+2026-04-07 00:04:16.709 [http-nio-8080-exec-5] INFO  c.e.e.service.imp.UserServiceImp - 用户注册成功: username=admin
+2026-04-07 00:04:16.709 [http-nio-8080-exec-5] DEBUG org.mybatis.spring.SqlSessionUtils - Transaction synchronization committing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@576481d]
+2026-04-07 00:04:16.709 [http-nio-8080-exec-5] DEBUG org.mybatis.spring.SqlSessionUtils - Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@576481d]
+2026-04-07 00:04:16.709 [http-nio-8080-exec-5] DEBUG org.mybatis.spring.SqlSessionUtils - Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@576481d]
+2026-04-07 00:04:30.268 [http-nio-8080-exec-7] INFO  c.e.e.controller.UserController - 用户注册请求: username=testuser
+2026-04-07 00:04:30.271 [http-nio-8080-exec-7] DEBUG org.mybatis.spring.SqlSessionUtils - Creating a new SqlSession
+2026-04-07 00:04:30.271 [http-nio-8080-exec-7] DEBUG org.mybatis.spring.SqlSessionUtils - Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@52efb88f]
+2026-04-07 00:04:30.271 [http-nio-8080-exec-7] DEBUG o.m.s.t.SpringManagedTransaction - JDBC Connection [HikariProxyConnection@1477956607 wrapping com.mysql.cj.jdbc.ConnectionImpl@4953ea43] will be managed by Spring
+2026-04-07 00:04:30.271 [http-nio-8080-exec-7] DEBUG c.e.e.m.UserMapper.selectByUsername - ==>  Preparing: SELECT id, username, password, nickname, avatar, motto, create_time, update_time, last_login, status, deleted FROM t_user WHERE username = ? AND deleted = 0
+2026-04-07 00:04:30.271 [http-nio-8080-exec-7] DEBUG c.e.e.m.UserMapper.selectByUsername - ==> Parameters: testuser(String)
+2026-04-07 00:04:30.272 [http-nio-8080-exec-7] DEBUG c.e.e.m.UserMapper.selectByUsername - <==      Total: 1
+2026-04-07 00:04:30.272 [http-nio-8080-exec-7] DEBUG org.mybatis.spring.SqlSessionUtils - Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@52efb88f]
+2026-04-07 00:04:30.272 [http-nio-8080-exec-7] DEBUG org.mybatis.spring.SqlSessionUtils - Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@52efb88f]
+2026-04-07 00:04:30.272 [http-nio-8080-exec-7] DEBUG org.mybatis.spring.SqlSessionUtils - Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@52efb88f]
+2026-04-07 00:04:30.272 [http-nio-8080-exec-7] WARN  c.e.e.controller.UserController - 用户注册失败: 用户名已存在
+2026-04-07 00:04:30.313 [http-nio-8080-exec-9] INFO  c.e.e.controller.UserController - 用户登录请求: username=admin
+2026-04-07 00:04:30.313 [http-nio-8080-exec-9] DEBUG org.mybatis.spring.SqlSessionUtils - Creating a new SqlSession
+2026-04-07 00:04:30.313 [http-nio-8080-exec-9] DEBUG org.mybatis.spring.SqlSessionUtils - Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6fee817c]
+2026-04-07 00:04:30.313 [http-nio-8080-exec-9] DEBUG o.m.s.t.SpringManagedTransaction - JDBC Connection [HikariProxyConnection@1696000524 wrapping com.mysql.cj.jdbc.ConnectionImpl@4953ea43] will be managed by Spring
+2026-04-07 00:04:30.313 [http-nio-8080-exec-9] DEBUG c.e.e.m.UserMapper.selectByUsername - ==>  Preparing: SELECT id, username, password, nickname, avatar, motto, create_time, update_time, last_login, status, deleted FROM t_user WHERE username = ? AND deleted = 0
+2026-04-07 00:04:30.313 [http-nio-8080-exec-9] DEBUG c.e.e.m.UserMapper.selectByUsername - ==> Parameters: admin(String)
+2026-04-07 00:04:30.316 [http-nio-8080-exec-9] DEBUG c.e.e.m.UserMapper.selectByUsername - <==      Total: 1
+2026-04-07 00:04:30.317 [http-nio-8080-exec-9] DEBUG org.mybatis.spring.SqlSessionUtils - Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6fee817c]
+2026-04-07 00:04:30.318 [http-nio-8080-exec-9] DEBUG org.mybatis.spring.SqlSessionUtils - Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6fee817c] from current transaction
+2026-04-07 00:04:30.328 [http-nio-8080-exec-9] DEBUG c.e.e.mapper.UserMapper.updateById - ==>  Preparing: UPDATE t_user SET avatar = ?, status = ?, last_login = ?, update_time = CURRENT_TIMESTAMP WHERE id = ? AND deleted = 0
+2026-04-07 00:04:30.329 [http-nio-8080-exec-9] DEBUG c.e.e.mapper.UserMapper.updateById - ==> Parameters: /static/avatar/default.jpg(String), 0(Integer), 2026-04-07 00:04:30.318(Timestamp), 8(Long)
+2026-04-07 00:04:30.331 [http-nio-8080-exec-9] DEBUG c.e.e.mapper.UserMapper.updateById - <==    Updates: 1
+2026-04-07 00:04:30.332 [http-nio-8080-exec-9] DEBUG org.mybatis.spring.SqlSessionUtils - Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6fee817c]
+2026-04-07 00:04:30.332 [http-nio-8080-exec-9] INFO  c.e.e.service.imp.UserServiceImp - 用户登录成功: username=admin
+2026-04-07 00:04:30.332 [http-nio-8080-exec-9] DEBUG org.mybatis.spring.SqlSessionUtils - Transaction synchronization committing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6fee817c]
+2026-04-07 00:04:30.332 [http-nio-8080-exec-9] DEBUG org.mybatis.spring.SqlSessionUtils - Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6fee817c]
+2026-04-07 00:04:30.332 [http-nio-8080-exec-9] DEBUG org.mybatis.spring.SqlSessionUtils - Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6fee817c]
+2026-04-07 00:06:23.830 [http-nio-8080-exec-2] INFO  c.e.e.controller.UserController - 用户登录请求: username=GGBondlctr
+2026-04-07 00:06:23.831 [http-nio-8080-exec-2] DEBUG org.mybatis.spring.SqlSessionUtils - Creating a new SqlSession
+2026-04-07 00:06:23.831 [http-nio-8080-exec-2] DEBUG org.mybatis.spring.SqlSessionUtils - Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@239f21da]
+2026-04-07 00:06:23.831 [http-nio-8080-exec-2] DEBUG o.m.s.t.SpringManagedTransaction - JDBC Connection [HikariProxyConnection@2130701063 wrapping com.mysql.cj.jdbc.ConnectionImpl@4953ea43] will be managed by Spring
+2026-04-07 00:06:23.831 [http-nio-8080-exec-2] DEBUG c.e.e.m.UserMapper.selectByUsername - ==>  Preparing: SELECT id, username, password, nickname, avatar, motto, create_time, update_time, last_login, status, deleted FROM t_user WHERE username = ? AND deleted = 0
+2026-04-07 00:06:23.831 [http-nio-8080-exec-2] DEBUG c.e.e.m.UserMapper.selectByUsername - ==> Parameters: GGBondlctr(String)
+2026-04-07 00:06:23.832 [http-nio-8080-exec-2] DEBUG c.e.e.m.UserMapper.selectByUsername - <==      Total: 0
+2026-04-07 00:06:23.832 [http-nio-8080-exec-2] DEBUG org.mybatis.spring.SqlSessionUtils - Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@239f21da]
+2026-04-07 00:06:23.832 [http-nio-8080-exec-2] DEBUG org.mybatis.spring.SqlSessionUtils - Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@239f21da]
+2026-04-07 00:06:23.832 [http-nio-8080-exec-2] DEBUG org.mybatis.spring.SqlSessionUtils - Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@239f21da]
+2026-04-07 00:06:23.833 [http-nio-8080-exec-2] WARN  c.e.e.controller.UserController - 用户登录失败: 账户或者密码错误
+2026-04-07 00:06:55.194 [http-nio-8080-exec-5] INFO  c.e.e.controller.UserController - 用户登录请求: username=GGBondlctrl
+2026-04-07 00:06:55.194 [http-nio-8080-exec-5] DEBUG org.mybatis.spring.SqlSessionUtils - Creating a new SqlSession
+2026-04-07 00:06:55.194 [http-nio-8080-exec-5] DEBUG org.mybatis.spring.SqlSessionUtils - Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3213555c]
+2026-04-07 00:06:55.195 [http-nio-8080-exec-5] DEBUG o.m.s.t.SpringManagedTransaction - JDBC Connection [HikariProxyConnection@939636693 wrapping com.mysql.cj.jdbc.ConnectionImpl@4953ea43] will be managed by Spring
+2026-04-07 00:06:55.195 [http-nio-8080-exec-5] DEBUG c.e.e.m.UserMapper.selectByUsername - ==>  Preparing: SELECT id, username, password, nickname, avatar, motto, create_time, update_time, last_login, status, deleted FROM t_user WHERE username = ? AND deleted = 0
+2026-04-07 00:06:55.195 [http-nio-8080-exec-5] DEBUG c.e.e.m.UserMapper.selectByUsername - ==> Parameters: GGBondlctrl(String)
+2026-04-07 00:06:55.196 [http-nio-8080-exec-5] DEBUG c.e.e.m.UserMapper.selectByUsername - <==      Total: 1
+2026-04-07 00:06:55.196 [http-nio-8080-exec-5] DEBUG org.mybatis.spring.SqlSessionUtils - Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3213555c]
+2026-04-07 00:06:55.196 [http-nio-8080-exec-5] DEBUG org.mybatis.spring.SqlSessionUtils - Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3213555c]
+2026-04-07 00:06:55.196 [http-nio-8080-exec-5] DEBUG org.mybatis.spring.SqlSessionUtils - Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3213555c]
+2026-04-07 00:06:55.197 [http-nio-8080-exec-5] WARN  c.e.e.controller.UserController - 用户登录失败: 账户或者密码错误
+2026-04-07 00:06:59.073 [http-nio-8080-exec-4] INFO  c.e.e.controller.UserController - 用户登录请求: username=GGBondlctrl
+2026-04-07 00:06:59.074 [http-nio-8080-exec-4] DEBUG org.mybatis.spring.SqlSessionUtils - Creating a new SqlSession
+2026-04-07 00:06:59.074 [http-nio-8080-exec-4] DEBUG org.mybatis.spring.SqlSessionUtils - Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@424206c9]
+2026-04-07 00:06:59.075 [http-nio-8080-exec-4] DEBUG o.m.s.t.SpringManagedTransaction - JDBC Connection [HikariProxyConnection@605089419 wrapping com.mysql.cj.jdbc.ConnectionImpl@4953ea43] will be managed by Spring
+2026-04-07 00:06:59.075 [http-nio-8080-exec-4] DEBUG c.e.e.m.UserMapper.selectByUsername - ==>  Preparing: SELECT id, username, password, nickname, avatar, motto, create_time, update_time, last_login, status, deleted FROM t_user WHERE username = ? AND deleted = 0
+2026-04-07 00:06:59.075 [http-nio-8080-exec-4] DEBUG c.e.e.m.UserMapper.selectByUsername - ==> Parameters: GGBondlctrl(String)
+2026-04-07 00:06:59.076 [http-nio-8080-exec-4] DEBUG c.e.e.m.UserMapper.selectByUsername - <==      Total: 1
+2026-04-07 00:06:59.076 [http-nio-8080-exec-4] DEBUG org.mybatis.spring.SqlSessionUtils - Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@424206c9]
+2026-04-07 00:06:59.078 [http-nio-8080-exec-4] DEBUG org.mybatis.spring.SqlSessionUtils - Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@424206c9] from current transaction
+2026-04-07 00:06:59.079 [http-nio-8080-exec-4] DEBUG c.e.e.mapper.UserMapper.updateById - ==>  Preparing: UPDATE t_user SET avatar = ?, status = ?, last_login = ?, update_time = CURRENT_TIMESTAMP WHERE id = ? AND deleted = 0
+2026-04-07 00:06:59.079 [http-nio-8080-exec-4] DEBUG c.e.e.mapper.UserMapper.updateById - ==> Parameters: /static/avatar/default.jpg(String), 0(Integer), 2026-04-07 00:06:59.078(Timestamp), 7(Long)
+2026-04-07 00:06:59.079 [http-nio-8080-exec-4] DEBUG c.e.e.mapper.UserMapper.updateById - <==    Updates: 1
+2026-04-07 00:06:59.079 [http-nio-8080-exec-4] DEBUG org.mybatis.spring.SqlSessionUtils - Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@424206c9]
+2026-04-07 00:06:59.079 [http-nio-8080-exec-4] INFO  c.e.e.service.imp.UserServiceImp - 用户登录成功: username=GGBondlctrl
+2026-04-07 00:06:59.079 [http-nio-8080-exec-4] DEBUG org.mybatis.spring.SqlSessionUtils - Transaction synchronization committing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@424206c9]
+2026-04-07 00:06:59.079 [http-nio-8080-exec-4] DEBUG org.mybatis.spring.SqlSessionUtils - Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@424206c9]
+2026-04-07 00:06:59.079 [http-nio-8080-exec-4] DEBUG org.mybatis.spring.SqlSessionUtils - Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@424206c9]
+2026-04-07 00:43:39.394 [main] INFO  c.e.e.ExamHelperApplication - Starting ExamHelperApplication using Java 17.0.12 on CHINAMI-02S4IGB with PID 20176 (D:\code\exam_helper\target\classes started by Administrator in D:\code\exam_helper)
+2026-04-07 00:43:39.397 [main] DEBUG c.e.e.ExamHelperApplication - Running with Spring Boot v2.7.14, Spring v5.3.29
+2026-04-07 00:43:39.397 [main] INFO  c.e.e.ExamHelperApplication - No active profile set, falling back to 1 default profile: "default"
+2026-04-07 00:43:39.788 [main] DEBUG o.m.s.mapper.ClassPathMapperScanner - Identified candidate component class: file [D:\code\exam_helper\target\classes\com\example\exam_helper\mapper\UserMapper.class]
+2026-04-07 00:43:39.789 [main] DEBUG o.m.s.mapper.ClassPathMapperScanner - Creating MapperFactoryBean with name 'userMapper' and 'com.example.exam_helper.mapper.UserMapper' mapperInterface
+2026-04-07 00:43:39.790 [main] DEBUG o.m.s.mapper.ClassPathMapperScanner - Enabling autowire by type for MapperFactoryBean with name 'userMapper'.
+2026-04-07 00:43:40.103 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8080 (http)
+2026-04-07 00:43:40.111 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-04-07 00:43:40.112 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.78]
+2026-04-07 00:43:40.177 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-04-07 00:43:40.177 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 750 ms
+2026-04-07 00:43:40.671 [main] WARN  o.s.b.w.s.c.AnnotationConfigServletWebServerApplicationContext - Exception encountered during context initialization - cancelling refresh attempt: org.springframework.context.ApplicationContextException: Failed to start bean 'webServerStartStop'; nested exception is org.springframework.boot.web.server.PortInUseException: Port 8080 is already in use
+2026-04-07 00:43:40.675 [main] INFO  o.a.catalina.core.StandardService - Stopping service [Tomcat]
+2026-04-07 00:43:40.686 [main] INFO  o.s.b.a.l.ConditionEvaluationReportLoggingListener - 
+
+Error starting ApplicationContext. To display the conditions report re-run your application with 'debug' enabled.
+2026-04-07 00:43:40.706 [main] ERROR o.s.b.d.LoggingFailureAnalysisReporter - 
+
+***************************
+APPLICATION FAILED TO START
+***************************
+
+Description:
+
+Web server failed to start. Port 8080 was already in use.
+
+Action:
+
+Identify and stop the process that's listening on port 8080 or configure this application to listen on another port.
+
+2026-04-07 00:43:59.320 [main] INFO  c.e.e.ExamHelperApplication - Starting ExamHelperApplication using Java 17.0.12 on CHINAMI-02S4IGB with PID 33204 (D:\code\exam_helper\target\classes started by Administrator in D:\code\exam_helper)
+2026-04-07 00:43:59.321 [main] DEBUG c.e.e.ExamHelperApplication - Running with Spring Boot v2.7.14, Spring v5.3.29
+2026-04-07 00:43:59.322 [main] INFO  c.e.e.ExamHelperApplication - No active profile set, falling back to 1 default profile: "default"
+2026-04-07 00:43:59.726 [main] DEBUG o.m.s.mapper.ClassPathMapperScanner - Identified candidate component class: file [D:\code\exam_helper\target\classes\com\example\exam_helper\mapper\UserMapper.class]
+2026-04-07 00:43:59.727 [main] DEBUG o.m.s.mapper.ClassPathMapperScanner - Creating MapperFactoryBean with name 'userMapper' and 'com.example.exam_helper.mapper.UserMapper' mapperInterface
+2026-04-07 00:43:59.729 [main] DEBUG o.m.s.mapper.ClassPathMapperScanner - Enabling autowire by type for MapperFactoryBean with name 'userMapper'.
+2026-04-07 00:44:00.072 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8080 (http)
+2026-04-07 00:44:00.079 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-04-07 00:44:00.079 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.78]
+2026-04-07 00:44:00.146 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-04-07 00:44:00.146 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 792 ms
+2026-04-07 00:44:00.585 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port(s): 8080 (http) with context path ''
+2026-04-07 00:44:00.593 [main] INFO  c.e.e.ExamHelperApplication - Started ExamHelperApplication in 1.567 seconds (JVM running for 1.78)
+2026-04-07 00:45:39.660 [http-nio-8080-exec-1] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-04-07 00:45:39.660 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-04-07 00:45:39.661 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 1 ms
+2026-04-07 00:47:16.040 [http-nio-8080-exec-4] INFO  c.e.e.controller.UserController - 用户登录请求: username=GGBondlctrl
+2026-04-07 00:47:16.042 [http-nio-8080-exec-4] INFO  com.zaxxer.hikari.HikariDataSource - ExamHelperHikariCP - Starting...
+2026-04-07 00:47:16.147 [http-nio-8080-exec-4] INFO  com.zaxxer.hikari.HikariDataSource - ExamHelperHikariCP - Start completed.
+2026-04-07 00:47:16.157 [http-nio-8080-exec-4] DEBUG org.mybatis.spring.SqlSessionUtils - Creating a new SqlSession
+2026-04-07 00:47:16.162 [http-nio-8080-exec-4] DEBUG org.mybatis.spring.SqlSessionUtils - Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3adc9320]
+2026-04-07 00:47:16.167 [http-nio-8080-exec-4] DEBUG o.m.s.t.SpringManagedTransaction - JDBC Connection [HikariProxyConnection@2085755498 wrapping com.mysql.cj.jdbc.ConnectionImpl@a046e46] will be managed by Spring
+2026-04-07 00:47:16.167 [http-nio-8080-exec-4] DEBUG c.e.e.m.UserMapper.selectByUsername - ==>  Preparing: SELECT id, username, password, nickname, avatar, motto, create_time, update_time, last_login, status, deleted FROM t_user WHERE username = ? AND deleted = 0
+2026-04-07 00:47:16.183 [http-nio-8080-exec-4] DEBUG c.e.e.m.UserMapper.selectByUsername - ==> Parameters: GGBondlctrl(String)
+2026-04-07 00:47:16.201 [http-nio-8080-exec-4] DEBUG c.e.e.m.UserMapper.selectByUsername - <==      Total: 1
+2026-04-07 00:47:16.201 [http-nio-8080-exec-4] DEBUG org.mybatis.spring.SqlSessionUtils - Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3adc9320]
+2026-04-07 00:47:16.223 [http-nio-8080-exec-4] DEBUG org.mybatis.spring.SqlSessionUtils - Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3adc9320] from current transaction
+2026-04-07 00:47:16.233 [http-nio-8080-exec-4] DEBUG c.e.e.mapper.UserMapper.updateById - ==>  Preparing: UPDATE t_user SET avatar = ?, status = ?, last_login = ?, update_time = CURRENT_TIMESTAMP WHERE id = ? AND deleted = 0
+2026-04-07 00:47:16.233 [http-nio-8080-exec-4] DEBUG c.e.e.mapper.UserMapper.updateById - ==> Parameters: /static/avatar/default.jpg(String), 0(Integer), 2026-04-07 00:47:16.223(Timestamp), 7(Long)
+2026-04-07 00:47:16.239 [http-nio-8080-exec-4] DEBUG c.e.e.mapper.UserMapper.updateById - <==    Updates: 1
+2026-04-07 00:47:16.239 [http-nio-8080-exec-4] DEBUG org.mybatis.spring.SqlSessionUtils - Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3adc9320]
+2026-04-07 00:47:16.239 [http-nio-8080-exec-4] INFO  c.e.e.service.imp.UserServiceImp - 用户登录成功: username=GGBondlctrl
+2026-04-07 00:47:16.240 [http-nio-8080-exec-4] DEBUG org.mybatis.spring.SqlSessionUtils - Transaction synchronization committing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3adc9320]
+2026-04-07 00:47:16.240 [http-nio-8080-exec-4] DEBUG org.mybatis.spring.SqlSessionUtils - Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3adc9320]
+2026-04-07 00:47:16.240 [http-nio-8080-exec-4] DEBUG org.mybatis.spring.SqlSessionUtils - Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3adc9320]

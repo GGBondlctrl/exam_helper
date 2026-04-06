@@ -359,53 +359,69 @@ function toggleConfirmPasswordVisibility() {
 
 /**
  * 验证表单输入
+ * @param {boolean} isSubmit - 是否是提交时的验证
  * @returns {boolean} 验证是否通过
  */
-function validateForm() {
+function validateForm(isSubmit = false) {
     const username = usernameInput.value.trim();
     const password = passwordInput.value;
     const confirmPassword = confirmPasswordInput.value;
 
     // 检查用户名
     if (!username) {
-        showError('请输入账户名');
-        usernameInput.focus();
+        if (isSubmit) {
+            showError('请输入账户名');
+            usernameInput.focus();
+        }
         return false;
     }
 
     if (username.length < 3 || username.length > 20) {
-        showError('账户名长度需在3-20个字符之间');
-        usernameInput.focus();
+        if (isSubmit) {
+            showError('账户名长度需在3-20个字符之间');
+            usernameInput.focus();
+        }
         return false;
     }
 
     // 检查密码
     if (!password) {
-        showError('请输入密码');
-        passwordInput.focus();
+        if (isSubmit) {
+            showError('请输入密码');
+            passwordInput.focus();
+        }
         return false;
     }
 
     if (password.length < 6 || password.length > 20) {
-        showError('密码长度需在6-20个字符之间');
-        passwordInput.focus();
+        if (isSubmit) {
+            showError('密码长度需在6-20个字符之间');
+            passwordInput.focus();
+        }
         return false;
     }
 
     // 检查确认密码
     if (!confirmPassword) {
-        showError('请确认密码');
-        confirmPasswordInput.focus();
+        if (isSubmit) {
+            showError('请确认密码');
+            confirmPasswordInput.focus();
+        }
         return false;
     }
 
     if (password !== confirmPassword) {
-        showError('两次输入的密码不一致');
-        confirmPasswordInput.value = '';
-        confirmPasswordInput.focus();
+        if (isSubmit) {
+            showError('两次输入的密码不一致');
+            confirmPasswordInput.focus();
+        }
         return false;
     }
 
+    // 验证通过，隐藏错误消息
+    if (isSubmit) {
+        hideError();
+    }
     return true;
 }
 
@@ -416,12 +432,11 @@ function validateForm() {
 async function handleRegister(event) {
     event.preventDefault();
 
-    // 隐藏之前的提示消息
-    hideError();
+    // 只隐藏成功消息，保留错误消息直到验证通过
     hideSuccess();
 
-    // 验证表单
-    if (!validateForm()) {
+    // 验证表单（提交时验证）
+    if (!validateForm(true)) {
         return;
     }
 
@@ -474,8 +489,78 @@ async function handleRegister(event) {
  * 处理输入框焦点效果
  */
 function handleInputFocus() {
-    hideError();
     hideSuccess();
+}
+
+/**
+ * 显示实时验证错误
+ * @param {string} message - 错误消息
+ */
+function showRealtimeError(message) {
+    errorMessage.textContent = message;
+    errorMessage.classList.remove('hidden');
+}
+
+/**
+ * 处理用户名输入 - 实时验证长度
+ */
+function handleUsernameInput() {
+    const username = usernameInput.value.trim();
+
+    if (!username) {
+        hideError();
+        return;
+    }
+
+    if (username.length < 3) {
+        showRealtimeError(`账户名过短，还需 ${3 - username.length} 个字符`);
+    } else if (username.length > 20) {
+        showRealtimeError(`账户名过长，超出 ${username.length - 20} 个字符`);
+    } else {
+        hideError();
+    }
+}
+
+/**
+ * 处理密码输入 - 实时验证长度
+ */
+function handlePasswordInputRealtime() {
+    const password = passwordInput.value;
+
+    if (!password) {
+        hideError();
+        return;
+    }
+
+    if (password.length < 6) {
+        showRealtimeError(`密码过短，还需 ${6 - password.length} 个字符`);
+    } else if (password.length > 20) {
+        showRealtimeError(`密码过长，超出 ${password.length - 20} 个字符`);
+    } else {
+        // 密码长度正常，但可能需要检查确认密码的一致性
+        const confirmPassword = confirmPasswordInput.value;
+        if (confirmPassword && password !== confirmPassword) {
+            showRealtimeError('两次输入的密码不一致');
+        } else {
+            hideError();
+        }
+    }
+}
+
+/**
+ * 处理确认密码失去焦点 - 检查一致性
+ */
+function handleConfirmPasswordBlur() {
+    const password = passwordInput.value;
+    const confirmPassword = confirmPasswordInput.value;
+
+    if (confirmPassword) {
+        if (password.length < 6 || password.length > 20) {
+            showRealtimeError('请先确保密码长度为6-20个字符');
+        } else if (password !== confirmPassword) {
+            showRealtimeError('两次输入的密码不一致');
+        }
+    }
 }
 
 /**
@@ -515,8 +600,13 @@ usernameInput.addEventListener('focus', handleInputFocus);
 passwordInput.addEventListener('focus', handleInputFocus);
 confirmPasswordInput.addEventListener('focus', handleInputFocus);
 
+// 实时验证事件
+usernameInput.addEventListener('input', handleUsernameInput);
+confirmPasswordInput.addEventListener('blur', handleConfirmPasswordBlur);
+
 // 密码输入事件
 passwordInput.addEventListener('input', handlePasswordInput);
+passwordInput.addEventListener('input', handlePasswordInputRealtime);
 confirmPasswordInput.addEventListener('input', handleConfirmPasswordInput);
 
 // 输入框回车提交

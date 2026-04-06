@@ -100,35 +100,44 @@ function setLoading(isLoading) {
 
 /**
  * 验证表单输入
+ * @param {boolean} isSubmit - 是否是提交时的验证
  * @returns {boolean} 验证是否通过
  */
-function validateForm() {
+function validateForm(isSubmit = false) {
     const username = usernameInput.value.trim();
     const password = passwordInput.value;
 
     // 检查用户名
     if (!username) {
-        showError('请输入账户名');
-        usernameInput.focus();
+        if (isSubmit) {
+            showError('请输入账户名');
+            usernameInput.focus();
+        }
         return false;
     }
 
     if (username.length < 3 || username.length > 20) {
-        showError('账户名长度需在3-20个字符之间');
-        usernameInput.focus();
+        if (isSubmit) {
+            showError('账户名长度需在3-20个字符之间');
+            usernameInput.focus();
+        }
         return false;
     }
 
     // 检查密码
     if (!password) {
-        showError('请输入密码');
-        passwordInput.focus();
+        if (isSubmit) {
+            showError('请输入密码');
+            passwordInput.focus();
+        }
         return false;
     }
 
     if (password.length < 6 || password.length > 20) {
-        showError('密码长度需在6-20个字符之间');
-        passwordInput.focus();
+        if (isSubmit) {
+            showError('密码长度需在6-20个字符之间');
+            passwordInput.focus();
+        }
         return false;
     }
 
@@ -325,13 +334,13 @@ function togglePasswordVisibility() {
 async function handleLogin(event) {
     event.preventDefault();
 
-    // 隐藏之前的错误消息
-    hideError();
-
-    // 验证表单
-    if (!validateForm()) {
+    // 验证表单（提交时验证，失败会显示错误）
+    if (!validateForm(true)) {
         return;
     }
+
+    // 表单验证通过，隐藏之前的错误消息
+    hideError();
 
     // 获取表单数据
     const formData = {
@@ -379,9 +388,17 @@ async function handleLogin(event) {
 }
 
 /**
- * 处理输入框焦点效果
+ * 处理输入框焦点效果 - 只有在输入内容变化时才隐藏错误
  */
 function handleInputFocus() {
+    // 不在焦点时立即隐藏错误，让用户能看到错误提示
+    // 错误会在用户开始输入新内容时隐藏
+}
+
+/**
+ * 处理输入事件 - 隐藏错误消息
+ */
+function handleInputChange() {
     hideError();
 }
 
@@ -395,9 +412,11 @@ togglePasswordBtn.addEventListener('click', togglePasswordVisibility);
 // 表单提交
 loginForm.addEventListener('submit', handleLogin);
 
-// 输入框焦点事件
+// 输入框焦点和输入事件
 usernameInput.addEventListener('focus', handleInputFocus);
+usernameInput.addEventListener('input', handleInputChange);
 passwordInput.addEventListener('focus', handleInputFocus);
+passwordInput.addEventListener('input', handleInputChange);
 
 // 输入框回车提交
 usernameInput.addEventListener('keypress', (e) => {

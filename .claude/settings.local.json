@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl -s http://localhost:8080/)",
+      "Bash(curl -s http://localhost:8080/html/index.html)",
+      "Bash(curl -s http://localhost:8080/html/login.html)",
+      "Bash(taskkill //F //IM java.exe)",
+      "Bash(mvn spring-boot:run)",
+      "Bash(curl -v http://localhost:8080/)",
+      "Bash(curl -s -X POST http://localhost:8080/api/user/register -H \"Content-Type: application/json\" -d '{\"username\":\"testuser\",\"password\":\"Test123456\",\"email\":\"test@example.com\"}')",
+      "Bash(curl -s http://localhost:8080/html/register.html)",
+      "Bash(netstat -ano)",
+      "Bash(findstr :8080)",
+      "Bash(findstr LISTENING)",
+      "Bash(curl -s http://localhost:8080/js/login.js)",
+      "Bash(taskkill:*)",
+      "Bash(curl:*)",
+      "Bash(node --check D:/code/exam_helper/src/main/resources/static/js/register.js)"
+    ]
+  }
+}

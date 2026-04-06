@@ -1,0 +1,123 @@
+# ========================================
+# AI学伴考试系统 - 主配置文件
+# 版本: 1.0
+# ========================================
+
+server:
+  port: 8080
+  servlet:
+    context-path: /
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
+
+spring:
+  application:
+    name: exam-helper
+
+  # 数据源配置
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/exam_helper?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: root
+    password: 642364
+    hikari:
+      minimum-idle: 5
+      maximum-pool-size: 20
+      auto-commit: true
+      idle-timeout: 30000
+      pool-name: ExamHelperHikariCP
+      max-lifetime: 1800000
+      connection-timeout: 30000
+
+  # Jackson 配置
+  jackson:
+    time-zone: GMT+8
+    date-format: yyyy-MM-dd HH:mm:ss
+    serialization:
+      write-dates-as-timestamps: false
+
+  # MyBatis 配置
+  mybatis:
+    # mapper.xml 位置
+    mapper-locations: classpath:mapper/*.xml
+    # 实体类包路径（简化为model层）
+    type-aliases-package: com.example.exam_helper.model
+    configuration:
+      # 开启驼峰转换
+      map-underscore-to-camel-case: true
+      # 开启二级缓存
+      cache-enabled: true
+      # 开启延迟加载
+      lazy-loading-enabled: true
+      # 按需加载
+      aggressive-lazy-loading: false
+      # 日志实现
+      log-impl: org.apache.ibatis.logging.slf4j.Slf4jImpl
+
+  # 文件上传配置
+  servlet:
+    multipart:
+      # 单个文件大小限制
+      max-file-size: 10MB
+      # 总上传大小限制
+      max-request-size: 50MB
+
+# MyBatis Plus 配置
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    cache-enabled: true
+    log-impl: org.apache.ibatis.logging.slf4j.Slf4jImpl
+
+# 日志配置
+logging:
+  level:
+    com.example.exam_helper: debug
+    org.springframework.web: info
+    org.mybatis: debug
+  pattern:
+    console: '%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n'
+    file: '%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n'
+  file:
+    name: logs/exam-helper.log
+    max-size: 10MB
+    max-history: 30
+
+# Coze API 配置
+coze:
+  api:
+    # Coze API 端点
+    base-url: https://api.coze.com/open_api/v2
+    # API Token
+    token: YOUR_COZE_API_TOKEN
+    # 超时时间（毫秒）
+    timeout: 30000
+
+# AI 辅助配置
+ai:
+  tutor:
+    # 最大Token限制
+    max-tokens: 1000
+    # 温度参数
+    temperature: 0.7
+    # 最大重试次数
+    max-retries: 3
+
+# 安全配置
+security:
+  # JWT 密钥
+  jwt:
+    secret: exam-helper-secret-key-change-in-production
+    # Token 过期时间（秒） - 7天
+    expiration: 604800
+    # 刷新Token过期时间（秒） - 30天
+    refresh-expiration: 2592000
+
+# 服务器信息
+info:
+  application:
+    name: ${spring.application.name}
+    version: 1.0.0
+    description: AI学伴考试系统
